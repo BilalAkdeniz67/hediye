@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valorant Hediye Kartı</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --red: #ff4655;
+    --dark-red: #bd3944;
+    --white: #ece8e1;
+    --gray: #768079;
+    --dark: #0f1923;
+    --darker: #08111a;
+    --gold: #f0b232;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background-color: var(--darker);
+    color: var(--white);
+    font-family: 'Rajdhani', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Animated background grid */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: 
+      linear-gradient(rgba(255,70,85,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,70,85,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+    animation: gridMove 20s linear infinite;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  @keyframes gridMove {
+    0% { transform: translate(0,0); }
+    100% { transform: translate(60px, 60px); }
+  }
+
+  /* Header */
+  header {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 24px 60px;
+    border-bottom: 1px solid rgba(255,70,85,0.2);
+    background: rgba(8,17,26,0.8);
+    backdrop-filter: blur(10px);
+  }
+
+  .logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    letter-spacing: 4px;
+    color: var(--red);
+    text-shadow: 0 0 20px rgba(255,70,85,0.5);
+  }
+
+  .logo span { color: var(--white); }
+
+  nav a {
+    color: var(--gray);
+    text-decoration: none;
+    margin-left: 30px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  nav a:hover { color: var(--red); }
+
+  /* Hero */
+  .hero {
+    position: relative;
+    z-index: 5;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 80px 60px;
+  }
+
+  .hero-content {
+    text-align: center;
+    max-width: 900px;
+  }
+
+  .badge {
+    display: inline-block;
+    background: rgba(255,70,85,0.15);
+    border: 1px solid rgba(255,70,85,0.4);
+    color: var(--red);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    padding: 6px 18px;
+    margin-bottom: 30px;
+    clip-path: polygon(10px 0%, 100% 0%, calc(100% - 10px) 100%, 0% 100%);
+  }
+
+  h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(60px, 10vw, 120px);
+    line-height: 0.9;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+  }
+
+  h1 .accent {
+    color: var(--red);
+    text-shadow: 0 0 40px rgba(255,70,85,0.6), 0 0 80px rgba(255,70,85,0.3);
+    display: block;
+  }
+
+  .subtitle {
+    font-size: 16px;
+    letter-spacing: 3px;
+    color: var(--gray);
+    text-transform: uppercase;
+    margin-bottom: 60px;
+  }
+
+  /* Gift Card */
+  .gift-card-wrapper {
+    position: relative;
+    display: inline-block;
+    margin-bottom: 60px;
+  }
+
+  .gift-card-wrapper::before {
+    content: '';
+    position: absolute;
+    inset: -3px;
+    background: linear-gradient(135deg, var(--red), transparent, var(--red));
+    clip-path: polygon(20px 0%, 100% 0%, calc(100% - 20px) 100%, 0% 100%);
+    animation: borderGlow 3s ease-in-out infinite alternate;
+  }
+
+  @keyframes borderGlow {
+    0% { opacity: 0.6; }
+    100% { opacity: 1; filter: brightness(1.3); }
+  }
+
+  .gift-card {
+    position: relative;
+    width: 520px;
+    background: linear-gradient(135deg, #0d1f2d 0%, #0f1923 50%, #1a0a0d 100%);
+    clip-path: polygon(20px 0%, 100% 0%, calc(100% - 20px) 100%, 0% 100%);
+    padding: 40px 50px;
+    text-align: left;
+    overflow: hidden;
+  }
+
+  .gift-card::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -20%;
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, rgba(255,70,85,0.15) 0%, transparent 70%);
+    animation: pulse 4s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); opacity: 0.5; }
+    50% { transform: scale(1.2); opacity: 1; }
+  }
+
+  .card-tag {
+    font-size: 10px;
+    letter-spacing: 4px;
+    color: var(--gray);
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .card-tag::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: rgba(255,70,85,0.3);
+  }
+
+  .skin-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 48px;
+    letter-spacing: 3px;
+    color: var(--white);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .skin-collection {
+    font-size: 13px;
+    letter-spacing: 2px;
+    color: var(--red);
+    text-transform: uppercase;
+    margin-bottom: 30px;
+    font-weight: 700;
+  }
+
+  .card-divider {
+    height: 1px;
+    background: linear-gradient(90deg, var(--red), transparent);
+    margin-bottom: 30px;
+  }
+
+  .card-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+  }
+
+  .from-label, .to-label {
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: var(--gray);
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+
+  .from-name, .to-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 24px;
+    letter-spacing: 2px;
+    color: var(--white);
+  }
+
+  .vp-badge {
+    text-align: right;
+  }
+
+  .vp-amount {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 42px;
+    color: var(--gold);
+    text-shadow: 0 0 20px rgba(240,178,50,0.5);
+    line-height: 1;
+  }
+
+  .vp-label {
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: var(--gray);
+    text-transform: uppercase;
+  }
+
+  .card-bottom {
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255,70,85,0.15);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .card-code {
+    font-family: 'Rajdhani', monospace;
+    font-size: 13px;
+    letter-spacing: 4px;
+    color: var(--gray);
+    font-weight: 600;
+  }
+
+  .card-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 20px;
+    color: var(--red);
+    letter-spacing: 3px;
+    opacity: 0.7;
+  }
+
+  /* Decorative crosshair */
+  .crosshair {
+    position: absolute;
+    top: 30px;
+    right: 40px;
+    width: 30px;
+    height: 30px;
+    opacity: 0.3;
+  }
+
+  .crosshair::before, .crosshair::after {
+    content: '';
+    position: absolute;
+    background: var(--red);
+  }
+
+  .crosshair::before {
+    width: 100%;
+    height: 1px;
+    top: 50%;
+    left: 0;
+  }
+
+  .crosshair::after {
+    width: 1px;
+    height: 100%;
+    left: 50%;
+    top: 0;
+  }
+
+  /* Message section */
+  .message-section {
+    max-width: 520px;
+    margin: 0 auto 60px;
+    text-align: left;
+  }
+
+  .section-label {
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: var(--red);
+    text-transform: uppercase;
+    margin-bottom: 15px;
+    font-weight: 700;
+  }
+
+  .message-box {
+    background: rgba(255,70,85,0.05);
+    border: 1px solid rgba(255,70,85,0.2);
+    border-left: 3px solid var(--red);
+    padding: 25px 30px;
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 15px), calc(100% - 15px) 100%, 0 100%);
+  }
+
+  .message-box p {
+    font-size: 16px;
+    line-height: 1.7;
+    color: var(--white);
+    opacity: 0.85;
+    font-weight: 400;
+  }
+
+  .message-box .sig {
+    margin-top: 15px;
+    font-size: 13px;
+    color: var(--red);
+    font-weight: 700;
+    letter-spacing: 2px;
+  }
+
+  /* CTA */
+  .cta-group {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    background: var(--red);
+    color: var(--white);
+    border: none;
+    padding: 16px 40px;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    cursor: pointer;
+    clip-path: polygon(10px 0%, 100% 0%, calc(100% - 10px) 100%, 0% 100%);
+    transition: all 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .btn-primary::before {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%;
+    width: 100%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+    transition: left 0.4s;
+  }
+
+  .btn-primary:hover::before { left: 100%; }
+  .btn-primary:hover { background: var(--dark-red); box-shadow: 0 0 30px rgba(255,70,85,0.5); }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--white);
+    border: 1px solid rgba(255,255,255,0.2);
+    padding: 16px 40px;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    cursor: pointer;
+    clip-path: polygon(10px 0%, 100% 0%, calc(100% - 10px) 100%, 0% 100%);
+    transition: all 0.2s;
+  }
+
+  .btn-secondary:hover {
+    border-color: var(--red);
+    color: var(--red);
+  }
+
+  /* Floating particles */
+  .particles {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+
+  .particle {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: var(--red);
+    border-radius: 50%;
+    animation: float linear infinite;
+    opacity: 0;
+  }
+
+  @keyframes float {
+    0% { transform: translateY(100vh) translateX(0); opacity: 0; }
+    10% { opacity: 0.6; }
+    90% { opacity: 0.2; }
+    100% { transform: translateY(-20px) translateX(20px); opacity: 0; }
+  }
+
+  /* Footer */
+  footer {
+    position: relative;
+    z-index: 5;
+    text-align: center;
+    padding: 30px;
+    border-top: 1px solid rgba(255,70,85,0.1);
+    color: var(--gray);
+    font-size: 11px;
+    letter-spacing: 2px;
+  }
+
+  /* Reveal animations */
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .badge { animation: slideUp 0.6s ease forwards; }
+  h1 { animation: slideUp 0.6s 0.1s ease both; }
+  .subtitle { animation: slideUp 0.6s 0.2s ease both; }
+  .gift-card-wrapper { animation: slideUp 0.6s 0.3s ease both; }
+  .message-section { animation: slideUp 0.6s 0.4s ease both; }
+  .cta-group { animation: slideUp 0.6s 0.5s ease both; }
+
+  /* Corner decoration */
+  .corner-deco {
+    position: fixed;
+    width: 150px;
+    height: 150px;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0.15;
+  }
+
+  .corner-deco.tl { top: 0; left: 0; border-top: 2px solid var(--red); border-left: 2px solid var(--red); }
+  .corner-deco.br { bottom: 0; right: 0; border-bottom: 2px solid var(--red); border-right: 2px solid var(--red); }
+
+  /* ===== MODAL ===== */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.85);
+    backdrop-filter: blur(8px);
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.35s ease;
+  }
+
+  .modal-overlay.active {
+    opacity: 1;
+    pointer-events: all;
+  }
+
+  .modal {
+    position: relative;
+    background: linear-gradient(135deg, #0d1f2d 0%, #0f1923 60%, #1a0a0d 100%);
+    border: 1px solid rgba(255,70,85,0.35);
+    width: min(520px, 92vw);
+    padding: 50px 44px 44px;
+    clip-path: polygon(20px 0%, 100% 0%, calc(100% - 20px) 100%, 0% 100%);
+    transform: translateY(30px) scale(0.97);
+    transition: transform 0.35s ease;
+    overflow: hidden;
+  }
+
+  .modal-overlay.active .modal {
+    transform: translateY(0) scale(1);
+  }
+
+  /* glow blob inside modal */
+  .modal::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 260px; height: 260px;
+    background: radial-gradient(circle, rgba(255,70,85,0.18) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .modal-close {
+    position: absolute;
+    top: 18px; right: 32px;
+    background: none;
+    border: none;
+    color: var(--gray);
+    font-size: 22px;
+    cursor: pointer;
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 700;
+    letter-spacing: 1px;
+    transition: color 0.2s;
+    z-index: 5;
+  }
+  .modal-close:hover { color: var(--red); }
+
+  .modal-tag {
+    font-size: 10px;
+    letter-spacing: 4px;
+    color: var(--red);
+    text-transform: uppercase;
+    font-weight: 700;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .modal-tag::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: rgba(255,70,85,0.25);
+  }
+
+  .modal-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 42px;
+    letter-spacing: 3px;
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+
+  .modal-sub {
+    font-size: 13px;
+    color: var(--gray);
+    letter-spacing: 1px;
+    margin-bottom: 36px;
+  }
+
+  .code-reveal-box {
+    position: relative;
+    background: rgba(0,0,0,0.5);
+    border: 1px solid rgba(255,70,85,0.4);
+    border-left: 4px solid var(--red);
+    padding: 22px 24px;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%);
+  }
+
+  .vp-code-text {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    letter-spacing: 6px;
+    color: var(--gold);
+    text-shadow: 0 0 15px rgba(240,178,50,0.4);
+    word-break: break-all;
+    line-height: 1.2;
+    flex: 1;
+  }
+
+  .copy-btn {
+    background: var(--red);
+    border: none;
+    color: var(--white);
+    padding: 10px 22px;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    clip-path: polygon(6px 0%, 100% 0%, calc(100% - 6px) 100%, 0% 100%);
+    transition: all 0.2s;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .copy-btn:hover { background: var(--dark-red); box-shadow: 0 0 20px rgba(255,70,85,0.5); }
+  .copy-btn.copied { background: #22c55e; }
+
+  .modal-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 32px;
+  }
+
+  .step {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    font-size: 14px;
+    color: rgba(236,232,225,0.75);
+    line-height: 1.5;
+  }
+
+  .step-num {
+    background: rgba(255,70,85,0.15);
+    border: 1px solid rgba(255,70,85,0.35);
+    color: var(--red);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 15px;
+    letter-spacing: 1px;
+    width: 26px; height: 26px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    clip-path: polygon(4px 0%, 100% 0%, calc(100% - 4px) 100%, 0% 100%);
+  }
+
+  .modal-cta {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .btn-go {
+    flex: 1;
+    background: var(--red);
+    border: none;
+    color: var(--white);
+    padding: 15px 20px;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    cursor: pointer;
+    clip-path: polygon(10px 0%, 100% 0%, calc(100% - 10px) 100%, 0% 100%);
+    transition: all 0.2s;
+    text-decoration: none;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .btn-go:hover { background: var(--dark-red); box-shadow: 0 0 25px rgba(255,70,85,0.45); }
+
+  .btn-close2 {
+    background: transparent;
+    border: 1px solid rgba(255,255,255,0.15);
+    color: var(--gray);
+    padding: 15px 20px;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    cursor: pointer;
+    clip-path: polygon(10px 0%, 100% 0%, calc(100% - 10px) 100%, 0% 100%);
+    transition: all 0.2s;
+  }
+  .btn-close2:hover { border-color: var(--red); color: var(--red); }
+
+  /* scanline flicker on modal open */
+  @keyframes scanline {
+    0% { background-position: 0 0; }
+    100% { background-position: 0 100px; }
+  }
+  .logo:hover {
+    animation: scanline 0.5s linear infinite;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+    background-size: 100% 100px;
+    cursor: pointer;
+    scale: 1.05;
+    transition: transform 0.2s;
+  }
+</style>
+</head>
+<body>
+
+<div class="corner-deco tl"></div>
+<div class="corner-deco br"></div>
+
+<div class="particles" id="particles"></div>
+
+<header>
+  <div class="logo">VAL<span>GIFT</span></div>
+  <nav>
+    <a href="#">Ana Sayfa</a>
+    <a href="#">Skinler</a>
+    <a href="#">Nasıl Çalışır</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-content">
+    <div class="badge">// Özel Hediye Kartı</div>
+    
+    <h1>
+      BENDEN SANA<br>
+      <span class="accent">ÖZEL HEDİYE</span>
+    </h1>
+    
+    <p class="subtitle">Valorant Points — İstediğin Skini Al!</p>
+
+    <div class="gift-card-wrapper">
+      <div class="gift-card">
+        <div class="crosshair"></div>
+        
+        <div class="card-tag">Valorant // Gift Card</div>
+        
+        <div class="skin-name">VALORANT<br>POINTS</div>
+        <div class="skin-collection">// İstediğini Al!</div>
+        
+        <div class="card-divider"></div>
+        
+        <div class="card-info">
+          <div class="from-to">
+            <div class="from-label">// Kimden</div>
+            <div class="from-name">Bilal</div>
+            <br>
+            <div class="to-label">// Kime</div>
+            <div class="to-name">Sen ✦</div>
+          </div>
+          <div class="vp-badge">
+            <div class="vp-amount">VP</div>
+            <div class="vp-label">// Valorant Points</div>
+          </div>
+        </div>
+
+        <div class="card-bottom">
+          <div class="card-code">VP — HEDİYE — 2026</div>
+          <div class="card-logo">VALORANT</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="message-section">
+      <div class="section-label">// Hediye Mesajı</div>
+      <div class="message-box">
+        <p>
+            Seninle oynamak ve zaman geçirmek gerçekten eğlenceli. Umarım bu hediyem seni mutlu eder. Seviyorum seni
+        </p>
+        <div class="sig">// EN YAKIN ARKADAŞINDAN</div>
+      </div>
+    </div>
+
+    <div class="cta-group">
+      <button class="btn-primary" onclick="handleRedeem()">Hediyeni Al →</button>
+      <button class="btn-secondary" onclick="handleShare()">Paylaş</button>
+    </div>
+  </div>
+</section>
+
+<!-- ===== VP KOD MODAL ===== -->
+<div class="modal-overlay" id="redeemModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">✕ KAPAT</button>
+
+    <div class="modal-tag">// Valorant Points Kodu</div>
+    <div class="modal-title">HEDİYEN<br><span style="color:var(--red)">HAZIR! 🎯</span></div>
+    <p class="modal-sub">Aşağıdaki kodu kopyala ve Valorant'ta kullan.</p>
+
+    <div class="code-reveal-box">
+      <div class="vp-code-text" id="vpCodeDisplay">RA-QNW985PSK7Z6LT</div>
+      <button class="copy-btn" id="copyBtn" onclick="copyCode()">📋 Kopyala</button>
+    </div>
+
+    <div class="modal-steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <span>Yukarıdaki <strong style="color:var(--white)">kodu kopyala</strong> butonuna bas.</span>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <span>Valorant'ı aç → <strong style="color:var(--white)">Mağaza</strong> → <strong style="color:var(--white)">VP Satın Al</strong> sayfasına git.</span>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <span>Sayfanın altındaki <strong style="color:var(--white)">"Kodu Kullan"</strong> alanına yapıştır ve onayla.</span>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <span>İstediğin skini sepete ekle ve satın al! 🔥</span>
+      </div>
+    </div>
+
+    <div class="modal-cta">
+      <a class="btn-go" href="" target="_blank">Valorant'ı Aç →</a>
+      <button class="btn-close2" onclick="closeModal()">Daha Sonra</button>
+    </div>
+  </div>
+</div>
+
+<footer>
+  // Bu hediye kartı sevgiyle hazırlandı &nbsp;|&nbsp; VALORANT © Riot Games
+</footer>
+
+<script>
+  // =============================================
+  // 🔑 VP KODUNU BURAYA GİR ↓
+  const VP_KODU = "RA-QNW985PSK7Z6XT";
+  // =============================================
+
+  document.getElementById('vpCodeDisplay').textContent = VP_KODU;
+
+  // Create floating particles
+  const container = document.getElementById('particles');
+  for (let i = 0; i < 25; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    p.style.left = Math.random() * 100 + 'vw';
+    p.style.animationDuration = (8 + Math.random() * 15) + 's';
+    p.style.animationDelay = (Math.random() * 10) + 's';
+    p.style.width = p.style.height = (1 + Math.random() * 3) + 'px';
+    container.appendChild(p);
+  }
+
+  function handleRedeem() {
+    document.getElementById('redeemModal').classList.add('active');
+  }
+
+  function closeModal() {
+    document.getElementById('redeemModal').classList.remove('active');
+  }
+
+  // Close on overlay click
+  document.getElementById('redeemModal').addEventListener('click', function(e) {
+    if (e.target === this) closeModal();
+  });
+
+  function copyCode() {
+    const btn = document.getElementById('copyBtn');
+    navigator.clipboard.writeText(VP_KODU).then(() => {
+      btn.textContent = '✅ Kopyalandı!';
+      btn.classList.add('copied');
+      setTimeout(() => {
+        btn.textContent = '📋 Kopyala';
+        btn.classList.remove('copied');
+      }, 2500);
+    }).catch(() => {
+      // Fallback
+      const el = document.createElement('textarea');
+      el.value = VP_KODU;
+      document.body.appendChild(el);
+      el.select();
+      document.execCommand('copy');
+      document.body.removeChild(el);
+      btn.textContent = '✅ Kopyalandı!';
+      btn.classList.add('copied');
+      setTimeout(() => {
+        btn.textContent = '📋 Kopyala';
+        btn.classList.remove('copied');
+      }, 2500);
+    });
+  }
+
+  function handleShare() {
+    if (navigator.share) {
+      navigator.share({
+        title: 'Valorant Hediyem!',
+        text: 'Arkadaşım bana Evori Spectre için Valorant Points hediye etti! 🎯',
+      });
+    } else {
+      navigator.clipboard.writeText(window.location.href).then(() => {
+        alert('🔗 Link kopyalandı!');
+      });
+    }
+  }
+</script>
+
+</body>
+</html>
